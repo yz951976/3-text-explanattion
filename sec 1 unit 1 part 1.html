@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Yahya Zakaria - Secondary 1</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --bg-top: #f1f4f9;
+            --translation-bg: #e8f5e9;
+        }
+
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Segoe UI', sans-serif; }
+
+        /* الهيدر العلوي */
+        .teacher-info {
+            background: var(--primary);
+            color: white;
+            padding: 5px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        /* الربع العلوي */
+        #top-section {
+            height: 30vh;
+            background-color: var(--bg-top);
+            border-bottom: 4px solid var(--primary);
+            padding: 15px 25px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .header-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+        
+        .main-text { font-size: 1.25rem; line-height: 1.6; color: #333; }
+        
+        .clickable {
+            text-decoration: underline;
+            font-weight: bold;
+            color: #2980b9;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .clickable:hover { color: var(--accent); background: #d6eaf8; }
+
+        .btn-tool {
+            cursor: pointer; font-size: 24px;
+            background: #fff; border: 1px solid #ddd;
+            border-radius: 50%; width: 45px; height: 45px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #translation-box {
+            display: none;
+            background: var(--translation-bg);
+            border-right: 5px solid #27ae60;
+            padding: 15px;
+            margin-top: 10px;
+            direction: rtl;
+            text-align: right;
+            font-size: 1.1rem;
+            color: #1b5e20;
+            border-radius: 4px;
+        }
+
+        /* الثلاثة أرباع السفلية */
+        #bottom-section {
+            height: 70vh;
+            background: white;
+            padding: 30px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .placeholder { text-align: center; color: #bdc3c7; margin-top: 10%; font-size: 1.4rem; }
+
+        .detail-card { animation: slideUp 0.3s ease-out; }
+        .word-title-row { 
+            display: flex; align-items: center; gap: 20px; 
+            border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 20px;
+        }
+        .word-title-row h1 { margin: 0; color: var(--accent); font-size: 2.8rem; }
+
+        .chip {
+            display: inline-block; background: #fff3e0;
+            padding: 12px 20px; margin: 5px; border-radius: 30px;
+            cursor: pointer; border: 1px solid #ffe0b2;
+            transition: 0.2s; font-weight: 500;
+        }
+        .chip:hover { background: var(--accent); color: white; transform: translateY(-2px); }
+
+        .example-item {
+            background: #f8f9fa; padding: 15px; margin: 8px 0;
+            border-radius: 8px; border-left: 5px solid #3498db;
+            cursor: pointer; transition: 0.2s;
+        }
+        .example-item:hover { background: #eef2f3; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="teacher-info">
+        <span><b>Instructor:</b> Mr. Yahya Zakaria</span>
+        <span><b>Grade:</b> Secondary 1 - Unit 1 part 1</span>
+    </div>
+
+    <div id="top-section">
+        <div class="header-row">
+            <h2>
+                Taking <span class="clickable" onclick="loadWord('Pride')">Pride</span> 
+                in Our <span class="clickable" onclick="loadWord('Beloved')">Beloved</span> Egypt
+            </h2>
+            <button class="btn-tool" onclick="speakParagraph()" title="Speak All">🎤</button>
+            <button class="btn-tool" onclick="toggleTranslation()" title="Translate">👁️</button>
+        </div>
+
+        <div class="main-text">
+            Egypt is a land with a heart that has been <span class="clickable" onclick="loadWord('beating for')">beating for</span> thousands of years. 
+            We are <span class="clickable" onclick="loadWord('proud to')">proud to</span> call it <span class="clickable" onclick="loadWord('our home')">our home</span>. 
+            It is a place where the past and the present meet in <span class="clickable" onclick="loadWord('harmony')">harmony</span>.
+        </div>
+
+        <div id="translation-box">
+            <b>الترجمة العربية:</b><br>
+            مصر أرض بقلب ينبض منذ آلاف السنين. نحن فخورون بأن نسميها وطننا. إنها مكان يلتقي فيه الماضي والحاضر في انسجام وتناغم.
+        </div>
+    </div>
+
+    <div id="bottom-section">
+        <div id="detail-container">
+            <div class="placeholder">اضغط على الكلمات الملونة لعرض الشرح والنطق</div>
+        </div>
+    </div>
+
+    <script>
+        const dataBank = {
+            'Pride': {
+                ar: 'فخر / اعتزاز',
+                syn: ['Dignity', 'Self-respect', 'Honor', 'Glory', 'Satisfaction'],
+                ex: ['We take pride in our history.', 'He felt a sense of pride.', 'Pride comes before a fall.']
+            },
+            'Beloved': {
+                ar: 'محبوب / عزيز',
+                syn: ['Dear', 'Precious', 'Adored', 'Favorite', 'Valued'],
+                ex: ['Egypt is our beloved country.', 'He lost his beloved dog.', 'A message to my beloved friends.']
+            },
+            'beating for': {
+                ar: 'ينبض لـ / يخفق لـ',
+                syn: ['Pulsing', 'Thumping', 'Vibrating', 'Rhythmic', 'Alive'],
+                ex: ['Her heart was beating for joy.', 'The heart is still beating.', 'Music beating for the dance.']
+            },
+            'proud to': {
+                ar: 'فخور بـ / معتز بـ',
+                syn: ['Honored', 'Glad', 'Pleased', 'Content', 'Appreciative'],
+                ex: ['I am proud to be your student.', 'We are proud to serve Egypt.', 'Be proud to speak English.']
+            },
+            'our home': {
+                ar: 'وطننا / دارنا',
+                syn: ['Homeland', 'Abode', 'Native land', 'House', 'Shelter'],
+                ex: ['Egypt is always our home.', 'Welcome to our home.', 'Protecting our home is a duty.']
+            },
+            'harmony': {
+                ar: 'انسجام / تناغم / توافق',
+                syn: ['Unity', 'Peace', 'Agreement', 'Balance', 'Concord'],
+                ex: ['Living in harmony with others.', 'A beautiful harmony of colors.', 'The team worked in harmony.']
+            }
+        };
+
+        function speak(txt) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(txt);
+            u.lang = 'en-US';
+            u.rate = 0.85;
+            window.speechSynthesis.speak(u);
+        }
+
+        function speakParagraph() {
+            speak("Taking Pride in Our Beloved Egypt. Egypt is a land with a heart that has been beating for thousands of years. We are proud to call it our home. It is a place where the past and the present meet in harmony.");
+        }
+
+        function toggleTranslation() {
+            const box = document.getElementById('translation-box');
+            box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function loadWord(w) {
+            const item = dataBank[w];
+            const container = document.getElementById('detail-container');
+            
+            container.innerHTML = `
+                <div class="detail-card">
+                    <div class="word-title-row">
+                        <h1>${w}</h1>
+                        <button class="btn-tool" onclick="speak('${w}')">🎤</button>
+                        <div style="margin-left:auto; text-align:right; direction:rtl">
+                            <span style="color:#27ae60; font-size:1.5rem; font-weight:bold;">( <span onclick="speak('Arabic Meaning')">A</span> : ${item.ar} )</span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom:25px">
+                        <p style="font-weight:bold; color:var(--primary)">Related Words (Click to hear):</p>
+                        ${item.syn.map(s => `<div class="chip" onclick="speak('${s}')">${s}</div>`).join('')}
+                    </div>
+
+                    <div>
+                        <p style="font-weight:bold; color:var(--primary)">Examples (Click to hear):</p>
+                        ${item.ex.map(e => `<div class="example-item" onclick="speak('${e.replace(/'/g, "\\'")}')">${e}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
